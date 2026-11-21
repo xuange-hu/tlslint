@@ -30,6 +30,9 @@ from .x509 import CertError, load_certificates
 EXIT_CLEAN = 0
 EXIT_FOUND = 1
 EXIT_USAGE = 2
+# "扫描没能完成"（目标不可达）与"用法错误"共用 2，是这里的既有约定；
+# 单独命名是为了让调用点的意图可读。
+EXIT_ERROR = 2
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -97,6 +100,11 @@ def _emit(report, as_json: bool, quiet: bool, sarif_path: str | None) -> None:
 
 
 def _exit_code(report, fail_on: str | None) -> int:
+    # 三态：0 干净 / 1 命中门禁 / 2 没扫成。
+    # 连不上目标时不能退 0 —— 否则 CI 里一个被墙的域名、一个写错的
+    # 主机名，会被记成"通过"。
+    if getattr(report.probe, "unreachable", None):
+        return EXIT_ERROR
     if fail_on is None or fail_on == "none":
         return EXIT_CLEAN
     if report.worst() is not None and rank(report.worst()) <= rank(fail_on):

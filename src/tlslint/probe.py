@@ -562,6 +562,24 @@ def probe_http(host: str, port: int, plain_port: int = 80, timeout: float = DEFA
     return probe
 
 
+def _tcp_precheck(host: str, port: int, timeout: float) -> str | None:
+    """一次裸 TCP 连接：成功返回 None，失败返回原因文本。
+
+    只判断"能不能连上"，不涉及 TLS。DNS 解析失败、端口关闭、超时
+    都在这里就分开 —— 下游的规则不应该被迫在"拒绝某个版本"与
+    "根本没有服务"之间猜。
+    """
+    try:
+        with socket.create_connection((host, port), timeout=min(timeout, 5.0)):
+            return None
+    except socket.gaierror as exc:
+        return f"DNS lookup failed: {exc}"
+    except TimeoutError:
+        return f"connection timed out after {min(timeout, 5.0)}s"
+    except OSError as exc:
+        return f"{exc.__class__.__name__}: {exc}"
+
+
 def probe(
     host: str,
     port: int = DEFAULT_PORT,
@@ -576,6 +594,17 @@ def probe(
     """The whole conversation with a server."""
     server_hostname = sni or host
     result = ProbeResult(host=host, port=port, sni=server_hostname)
+
+    # 先做一次裸 TCP 连接。连不上时后面的 30 多次握手探测全都注定失败，
+    # 既浪费时间（每次 scan 要发 34 个连接），又会把 "DNS 打错字"
+    # 渲染成 "服务器不提供 TLS 1.2" —— 一个假的、方向相反的结论。
+    failure = _tcp_precheck(host, port, timeout)
+    if failure is not None:
+        result.unreachable = failure
+        result.errors.append(f"target unreachable: {failure}")
+        result.chain_kind = "unreachable"
+        result.chain_error = failure
+        return result
 
     offers, errors = probe_protocols(host, port, server_hostname, timeout=timeout)
     result.protocols = offers

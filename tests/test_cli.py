@@ -107,22 +107,26 @@ def test_cert_accepts_a_bundle(capsys):
 
 @pytest.mark.slow
 def test_scan_reports_a_closed_port(capsys):
-    # port 1 on loopback refuses the connection; the scan still produces a
-    # report rather than a traceback
-    assert main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http"]) == 0
+    # 127.0.0.1:1 拒绝连接。扫描不能抛 traceback，必须给出可读报告；
+    # 退出码是 2（没扫成），不是 0 —— "连不上"与"没问题"必须分开。
+    assert main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http"]) == 2
     out = capsys.readouterr().out
-    assert "grade" in out
+    assert "grade ?" in out
+    assert "unreachable" in out
 
 
 @pytest.mark.slow
 def test_scan_json(capsys):
-    assert main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http", "--json"]) == 0
-    json.loads(capsys.readouterr().out)
+    code = main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http", "--json"])
+    assert code == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["grade"] == "?"
+    assert payload["findings"] == []
 
 
 @pytest.mark.slow
 def test_scan_quiet(capsys):
-    assert main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http", "--quiet"]) == 0
+    assert main(["scan", "127.0.0.1:1", "--timeout", "1", "--quick", "--no-http", "--quiet"]) == 2
     assert "grade" in capsys.readouterr().out
 
 

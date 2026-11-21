@@ -119,6 +119,11 @@ class ProbeResult:
     chain_error: str | None = None
     http: HttpProbe | None = None
     errors: list[str] = field(default_factory=list)
+    # 目标整体不可达（DNS 失败 / 连接被拒 / 超时）。
+    # 这个字段存在的理由：在此之前，"连不上"和"服务器拒绝 TLS 1.2"
+    # 在下游是同一个 `ok=False`，于是 DNS 打错字会被报成
+    # "服务器不提供 TLS 1.2"，甚至给出 grade A。
+    unreachable: str | None = None
 
     def protocol_offered(self, version: str) -> bool:
         for item in self.protocols:

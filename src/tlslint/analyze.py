@@ -402,6 +402,23 @@ def audit_probe(probe: ProbeResult, now: datetime | None = None) -> Report:
     """Everything one probe result can be read for."""
     now = now or utcnow()
     where = f"host:{probe.host}:{probe.port}"
+
+    if probe.unreachable:
+        # 没有任何一次握手成功时，规则拿到的每一个字段都是空的。
+        # 在这些空值上跑规则会产出"未提供 TLS 1.3""未发中间证书"
+        # 这类纯属虚构的结论 —— 它们描述的是 DNS 打错字，不是服务器。
+        report = Report(
+            target=where,
+            started=now,
+            hostname=probe.sni,
+            findings=[],
+            probe=probe,
+            certificates=[],
+        )
+        report.grade = "?"
+        report.notes = [f"target unreachable: {probe.unreachable}; no conclusion can be drawn"]
+        return report
+
     findings: list[Finding] = []
     findings += audit_protocols(probe, where)
     findings += audit_ciphers(probe, where)
@@ -421,7 +438,12 @@ def audit_probe(probe: ProbeResult, now: datetime | None = None) -> Report:
 
     findings = _sorted(_dedupe(findings))
     report = Report(target=where, started=now, hostname=probe.sni, findings=findings, probe=probe, certificates=probe.chain)
-    report.grade = grade_for(findings)
+    if probe.unreachable:
+        # 连不上时没有任何安全结论可下。grade 用 "?" 而不是 "A"：
+        # 空 finding 列表算出来的 A 会被读成"这个站点很安全"。
+        report.grade = "?"
+    else:
+        report.grade = grade_for(findings)
     report.notes = _notes(probe)
     return report
 

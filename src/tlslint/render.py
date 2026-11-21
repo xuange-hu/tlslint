@@ -46,6 +46,10 @@ def render_report(report: Report, color: bool = False) -> str:
     counts = report.by_severity()
     shown = "  ".join(f"{name} {counts[name]}" for name in SEVERITIES if counts[name])
     lines.append(f"grade {report.grade}    {len(report.findings)} finding(s)   {shown or 'clean'}")
+    unreachable = getattr(report.probe, "unreachable", None)
+    if unreachable:
+        # 一个空的 finding 列表在这里不代表"安全"，只代表"没测成"。
+        lines.append(f"!! target unreachable — no security conclusion: {unreachable}")
     lines.append("")
 
     if report.notes:

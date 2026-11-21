@@ -96,7 +96,20 @@ select = [
 # zero-dependency core stays importable without the optional extra.
 # PLR0911/PLR0917: a CLI dispatcher and a finding factory are allowed to be
 # wide; splitting either would make them harder to read, not easier.
-ignore = ["PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR2004", "RUF001", "PLC0415"]
+# RUF001/2/3: this codebase documents itself in Chinese. Full-width commas and
+# colons inside Chinese prose are correct punctuation, not ambiguous text.
+ignore = [
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR0917",
+  "PLR2004",
+  "RUF001",
+  "RUF002",
+  "RUF003",
+  "PLC0415",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "PLR2004", "PLW2901"]
