@@ -101,6 +101,23 @@ def test_oid_that_ends_mid_subidentifier_is_rejected():
         read_oid(tlv)
 
 
+def test_an_oversized_oid_arc_is_a_der_error_not_a_value_error():
+    """A run of base-128 continuation bytes drove the accumulated integer past
+    CPython's int-to-str limit; str() then raised ValueError, which is not a
+    DerError and escaped the certificate parser as a traceback."""
+    body = bytes([0x88] * 4096 + [0x01])
+    payload = bytes([TAG_OID, 0x82, 0x10, 0x00]) + body
+    tlv = read_tlv(payload)
+    with pytest.raises(DerError, match="implausibly large arc"):
+        read_oid(tlv)
+
+
+def test_a_plain_long_oid_still_decodes():
+    # 1.2.840.113549.1.1.11 — short arcs only, must keep working
+    tlv = read_tlv(bytes([TAG_OID, 9, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x0B]))
+    assert read_oid(tlv) == "1.2.840.113549.1.1.11"
+
+
 def test_negative_integer():
     tlv = read_tlv(bytes([TAG_INTEGER, 1, 0xFF]))
     assert read_integer(tlv) == -1

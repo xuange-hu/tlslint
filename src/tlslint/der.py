@@ -10,6 +10,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+# No real OID arc needs more than a few digits. The ceiling exists because a
+# base-128 continuation run of a few thousand bytes drives the accumulated
+# integer past CPython's int-to-str digit limit, where str() raises ValueError
+# -- an exception type the certificate parser never expected.
+_MAX_ARC = 10 ** 40
+
 TAG_BOOLEAN = 0x01
 TAG_INTEGER = 0x02
 TAG_BIT_STRING = 0x03
@@ -151,6 +157,12 @@ def read_oid(tlv: Tlv) -> str:
         first = (first << 7) | (byte & 0x7F)
         if not byte & 0x80:
             break
+        # A continuation byte can be repeated for as long as the attacker
+        # likes. Past a handful of arcs the integer grows beyond CPython's
+        # int-str conversion limit, where str() raises ValueError -- which
+        # is not a DerError, so it escaped the CLI as a traceback.
+        if first > _MAX_ARC:
+            raise DerError(f"OID at {tlv.start} has an implausibly large arc")
     # X.660 caps the first arc at 2, so 1079 must split as 2.999, never 26.39.
     arc0 = 0 if first < 40 else (1 if first < 80 else 2)
     parts = [str(arc0), str(first - 40 * arc0)]
@@ -159,6 +171,8 @@ def read_oid(tlv: Tlv) -> str:
     for byte in data[idx:]:
         value = (value << 7) | (byte & 0x7F)
         started = True
+        if value > _MAX_ARC:
+            raise DerError(f"OID at {tlv.start} has an implausibly large arc")
         if not byte & 0x80:
             parts.append(str(value))
             value = 0
