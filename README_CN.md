@@ -30,8 +30,11 @@ $ tlslint demo          # 不联网，五个本地服务器，43 条规则里跑
 
 ## 三步跑通
 
+> **PyPI 上还没有发布。** 下面的命令直接从 git 装 `v1` 标签；PyPI 名字已占位，
+> 现在 `pip install tlslint` 会 404。
+
 ```bash
-pip install tlslint          # 不会连带装任何别的东西
+pip install "tlslint @ git+https://github.com/xuange-hu/tlslint@v1"  # 不会连带装任何别的东西
 tlslint scan example.com     # 或 uvx --from tlslint tlslint scan example.com
 tlslint rules --category certificate
 ```
@@ -140,7 +143,7 @@ tlslint demo                              # 扫五个，离线
 ## MCP 服务器
 
 ```bash
-pip install "tlslint[mcp]"
+pip install "tlslint[mcp] @ git+https://github.com/xuange-hu/tlslint@v1"
 tlslint-mcp
 ```
 

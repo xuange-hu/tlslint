@@ -32,8 +32,12 @@ $ tlslint demo          # no network, five local servers, 37 of the 43 rules
 
 ## Three commands, sixty seconds
 
+> **Not on PyPI yet.** The commands below install the `v1` tag straight from
+> git; the name on PyPI is reserved but nothing is published there. `pip
+> install tlslint` would 404 today.
+
 ```bash
-pip install tlslint          # nothing else is installed with it
+pip install "tlslint @ git+https://github.com/xuange-hu/tlslint@v1"  # nothing else is installed with it
 tlslint scan example.com     # or: uvx --from tlslint tlslint scan example.com
 tlslint rules --category certificate
 ```
@@ -194,7 +198,7 @@ anything at `high` or worse is present.
 ## MCP server
 
 ```bash
-pip install "tlslint[mcp]"
+pip install "tlslint[mcp] @ git+https://github.com/xuange-hu/tlslint@v1"
 tlslint-mcp
 ```
 
