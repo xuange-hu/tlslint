@@ -1,4 +1,5 @@
 # tlslint
+[![ci](https://github.com/xuange-hu/tlslint/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/tlslint/actions/workflows/ci.yml)
 
 **Audit a TLS server or a certificate and get the bytes that prove each
 finding — 43 rules, a DER reader written from scratch, a local lab server,
