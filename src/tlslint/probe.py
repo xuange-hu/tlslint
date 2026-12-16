@@ -68,6 +68,11 @@ _NO_CIPHER_MARKERS = (
     "no ciphers available",
     "no cipher match",
     "no cipher overlap",
+    # OpenSSL 3.x refuses a context pinned to TLS 1.0/1.1 at the default
+    # security level with this error, before any cipher is negotiated.
+    # Without the SECLEVEL=0 retry a server that still speaks TLS 1.0 is
+    # silently reported as refusing it (TLS002/TLS003 false negatives).
+    "no protocols available",
     "handshake failure",
     "unsafe legacy",
     "unsupported protocol",
