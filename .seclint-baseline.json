@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 1,
   "accepted": [
     {
       "fingerprint": "8ecaa3683f32adcc",
@@ -16,7 +16,7 @@
       "message": "'actions/setup-python@v5' is pinned to a mutable ref"
     },
     {
-      "fingerprint": "f42f8b6834b47be7",
+      "fingerprint": "1af364e6b58532ed",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/caleaf.pem",
       "level": "warning",
@@ -51,7 +51,7 @@
       "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=0)"
     },
     {
-      "fingerprint": "a9ad6ebcc4aa0b27",
+      "fingerprint": "f20f1e8e1fd60b8b",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/clientauth.pem",
       "level": "warning",
@@ -86,7 +86,7 @@
       "message": "The commonName is not also in subjectAltName: CN=clientauth.example.com is not among client.example.com"
     },
     {
-      "fingerprint": "6a64f1b0de53f0ca",
+      "fingerprint": "72a1f0e536fcb720",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/cnonly.pem",
       "level": "warning",
@@ -100,7 +100,7 @@
       "message": "The certificate has no subjectAltName: no subjectAltName; commonName=cnonly.example.com"
     },
     {
-      "fingerprint": "0a1c2c6df9844bee",
+      "fingerprint": "bbe2b7dc7505cb3c",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/cnsplit.pem",
       "level": "warning",
@@ -114,7 +114,7 @@
       "message": "The commonName is not also in subjectAltName: CN=cnsplit.example.com is not among other.example.com"
     },
     {
-      "fingerprint": "38f8365857ff3df7",
+      "fingerprint": "6b07965ec03b8ca7",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/dup.pem",
       "level": "warning",
@@ -128,7 +128,7 @@
       "message": "subjectAltName contains a duplicate name: dNSName=dup.example.com appears more than once"
     },
     {
-      "fingerprint": "9755f24afa41804d",
+      "fingerprint": "2efa2148cc61384e",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/ec256k1.pem",
       "level": "warning",
@@ -149,7 +149,7 @@
       "message": "The commonName is not also in subjectAltName: CN=ec256k1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "ec9a3d8de4278734",
+      "fingerprint": "d6b3c1affe9e8543",
       "rule": "TLS020",
       "uri": "src/tlslint/data/demo/expired.pem",
       "level": "error",
@@ -170,14 +170,14 @@
       "message": "40+ char base64 blob (confidence=likely, entropy=5.23, masked=1ytQ************f1)"
     },
     {
-      "fingerprint": "40cb1c2665d70f91",
+      "fingerprint": "a9091c986a57b505",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/good.pem",
       "level": "warning",
       "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 7 days left"
     },
     {
-      "fingerprint": "c0d02ead34b70c8f",
+      "fingerprint": "840d16f678c2c77c",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/ku.pem",
       "level": "warning",
@@ -191,7 +191,7 @@
       "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign"
     },
     {
-      "fingerprint": "a0e7d2903e4790ec",
+      "fingerprint": "cc9c68e9d5729752",
       "rule": "TLS023",
       "uri": "src/tlslint/data/demo/long.pem",
       "level": "note",
@@ -205,7 +205,7 @@
       "message": "The commonName is not also in subjectAltName: CN=long.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "293b9500dcdd1f7c",
+      "fingerprint": "eee528c09941dedb",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/mismatch.pem",
       "level": "warning",
@@ -219,7 +219,7 @@
       "message": "The two copies of the signature algorithm disagree: tbsCertificate.signature=sha384WithRSAEncryption but Certificate.signatureAlgorithm=sha256WithRSAEncryption"
     },
     {
-      "fingerprint": "6446512e318a8957",
+      "fingerprint": "36db038ab275f942",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/noaia.pem",
       "level": "warning",
@@ -254,7 +254,7 @@
       "message": "The commonName is not also in subjectAltName: CN=notyet.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "233b863128cc413e",
+      "fingerprint": "5cb3bce7cbf73152",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/rsa1024.pem",
       "level": "warning",
@@ -275,7 +275,7 @@
       "message": "The commonName is not also in subjectAltName: CN=rsa1024.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "0daa4d909be4d311",
+      "fingerprint": "a5e1a0cba3616431",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/selfsigned.pem",
       "level": "warning",
@@ -289,7 +289,7 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=selfsigned.example.com"
     },
     {
-      "fingerprint": "5a9830f7fd8728d7",
+      "fingerprint": "2e86b96876918867",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/sha1.pem",
       "level": "warning",
@@ -310,7 +310,7 @@
       "message": "The commonName is not also in subjectAltName: CN=sha1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "cc4d9bbb988b08e2",
+      "fingerprint": "2691e3c1e0f77c92",
       "rule": "TLS020",
       "uri": "src/tlslint/data/demo/soon.pem",
       "level": "error",
@@ -324,7 +324,7 @@
       "message": "The commonName is not also in subjectAltName: CN=soon.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "8e71600ad18a01e7",
+      "fingerprint": "4356a7e930b8fb07",
       "rule": "TLS022",
       "uri": "src/tlslint/data/demo/wildcard.pem",
       "level": "warning",
@@ -366,7 +366,7 @@
       "message": "Private key block (confidence=likely, entropy=3.20, masked=----************--); offline-signing material: rotate the key pair, not just the file"
     },
     {
-      "fingerprint": "82ecb81ad1386391",
+      "fingerprint": "06cda35a66d2b67f",
       "rule": "TLS023",
       "uri": "src/tlslint/data/lab.pem",
       "level": "note",
@@ -387,7 +387,7 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=localhost"
     },
     {
-      "fingerprint": "815ecb9f8448c55a",
+      "fingerprint": "d58100103e832ab0",
       "rule": "TLS023",
       "uri": "src/tlslint/data/mismatched.pem",
       "level": "note",
@@ -436,7 +436,7 @@
       "message": "40+ char base64 blob (confidence=likely, entropy=5.43, masked=Pgmo************KV)"
     },
     {
-      "fingerprint": "e59e50d37676670f",
+      "fingerprint": "b93158a3ce132b48",
       "rule": "TLS022",
       "uri": "tests/fixtures/bundle.pem",
       "level": "warning",
@@ -450,7 +450,7 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=selfsigned.example.com"
     },
     {
-      "fingerprint": "23ab14ba135f216c",
+      "fingerprint": "652051a25f08dcf6",
       "rule": "TLS023",
       "uri": "tests/fixtures/ca.pem",
       "level": "note",
@@ -492,7 +492,7 @@
       "message": "40+ char base64 blob (confidence=likely, entropy=5.43, masked=Pgmo************KV); bucket:test"
     },
     {
-      "fingerprint": "fbf6ddeded8ab501",
+      "fingerprint": "56d588059d45aa08",
       "rule": "TLS022",
       "uri": "tests/fixtures/caleaf.pem",
       "level": "warning",
@@ -527,14 +527,14 @@
       "message": "The leaf certificate is marked as a CA: basicConstraints CA:TRUE (pathlen=0)"
     },
     {
-      "fingerprint": "84af76a52895e802",
+      "fingerprint": "ac9cd2c52f1a72c7",
       "rule": "TLS022",
       "uri": "tests/fixtures/chain.pem",
       "level": "warning",
       "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 7 days left"
     },
     {
-      "fingerprint": "703245340c06be49",
+      "fingerprint": "4dcb9c9f3b3ab057",
       "rule": "TLS023",
       "uri": "tests/fixtures/chain.pem",
       "level": "note",
@@ -576,7 +576,7 @@
       "message": "40+ char base64 blob (confidence=likely, entropy=5.43, masked=Pgmo************KV); bucket:test"
     },
     {
-      "fingerprint": "a3b9e72b39ef47d3",
+      "fingerprint": "62a63f77d7580021",
       "rule": "TLS022",
       "uri": "tests/fixtures/clientauth.pem",
       "level": "warning",
@@ -611,7 +611,7 @@
       "message": "The commonName is not also in subjectAltName: CN=clientauth.example.com is not among client.example.com"
     },
     {
-      "fingerprint": "85bf5680e19fd18f",
+      "fingerprint": "866dc83d28065204",
       "rule": "TLS022",
       "uri": "tests/fixtures/cnonly.pem",
       "level": "warning",
@@ -625,7 +625,7 @@
       "message": "The certificate has no subjectAltName: no subjectAltName; commonName=cnonly.example.com"
     },
     {
-      "fingerprint": "545afc2b44de1961",
+      "fingerprint": "fc12ba603bb19caf",
       "rule": "TLS022",
       "uri": "tests/fixtures/cnsplit.pem",
       "level": "warning",
@@ -639,7 +639,7 @@
       "message": "The commonName is not also in subjectAltName: CN=cnsplit.example.com is not among other.example.com"
     },
     {
-      "fingerprint": "2387c33c57998a3a",
+      "fingerprint": "7fbf7d607eb12dd7",
       "rule": "TLS022",
       "uri": "tests/fixtures/dup.pem",
       "level": "warning",
@@ -653,7 +653,7 @@
       "message": "subjectAltName contains a duplicate name: dNSName=dup.example.com appears more than once"
     },
     {
-      "fingerprint": "450bdc1a30eeea79",
+      "fingerprint": "3eb4d8429416c1dc",
       "rule": "TLS022",
       "uri": "tests/fixtures/ec256k1.pem",
       "level": "warning",
@@ -674,7 +674,7 @@
       "message": "The commonName is not also in subjectAltName: CN=ec256k1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "557ef00393c5a3cf",
+      "fingerprint": "ea49acc6f70712c8",
       "rule": "TLS022",
       "uri": "tests/fixtures/ec384.pem",
       "level": "warning",
@@ -688,7 +688,7 @@
       "message": "The commonName is not also in subjectAltName: CN=ec384.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "2b8539271c67a983",
+      "fingerprint": "2e96a0cc5efaaafc",
       "rule": "TLS020",
       "uri": "tests/fixtures/expired.pem",
       "level": "error",
@@ -709,14 +709,14 @@
       "message": "40+ char base64 blob (confidence=likely, entropy=5.23, masked=1ytQ************f1); bucket:test"
     },
     {
-      "fingerprint": "601a0b33bf65ab70",
+      "fingerprint": "5008335f793329fc",
       "rule": "TLS022",
       "uri": "tests/fixtures/good.pem",
       "level": "warning",
       "message": "The certificate expires within 30 days: notAfter=270101000000Z (2027-01-01T00:00:00+00:00), 7 days left"
     },
     {
-      "fingerprint": "7ffa2a735046f02b",
+      "fingerprint": "463544e75d6a45ff",
       "rule": "TLS022",
       "uri": "tests/fixtures/ku.pem",
       "level": "warning",
@@ -730,7 +730,7 @@
       "message": "keyUsage does not allow the certificate to be a TLS server: keyUsage=keyCertSign"
     },
     {
-      "fingerprint": "16d70afb0584373f",
+      "fingerprint": "f0b2d0c50c0d1f9d",
       "rule": "TLS023",
       "uri": "tests/fixtures/long.pem",
       "level": "note",
@@ -744,7 +744,7 @@
       "message": "The commonName is not also in subjectAltName: CN=long.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "4d6008b33871d8b3",
+      "fingerprint": "459398ad6c3b892f",
       "rule": "TLS022",
       "uri": "tests/fixtures/mismatch.pem",
       "level": "warning",
@@ -758,7 +758,7 @@
       "message": "The two copies of the signature algorithm disagree: tbsCertificate.signature=sha384WithRSAEncryption but Certificate.signatureAlgorithm=sha256WithRSAEncryption"
     },
     {
-      "fingerprint": "633415f14e18f5a2",
+      "fingerprint": "8fb806b0270bc22b",
       "rule": "TLS022",
       "uri": "tests/fixtures/noaia.pem",
       "level": "warning",
@@ -793,7 +793,7 @@
       "message": "The commonName is not also in subjectAltName: CN=notyet.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "d0327988b96d4e1f",
+      "fingerprint": "a426e373c6810a21",
       "rule": "TLS022",
       "uri": "tests/fixtures/rsa1024.pem",
       "level": "warning",
@@ -814,7 +814,7 @@
       "message": "The commonName is not also in subjectAltName: CN=rsa1024.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "c3c9724bb55138e3",
+      "fingerprint": "e8c2c4afd0dfccf8",
       "rule": "TLS022",
       "uri": "tests/fixtures/selfsigned.pem",
       "level": "warning",
@@ -828,7 +828,7 @@
       "message": "The certificate is self-signed: issuer == subject == C=US,O=tlslint,CN=selfsigned.example.com"
     },
     {
-      "fingerprint": "022bf2ebc1ddb8ce",
+      "fingerprint": "a77062dcbbab6a23",
       "rule": "TLS022",
       "uri": "tests/fixtures/sha1.pem",
       "level": "warning",
@@ -849,7 +849,7 @@
       "message": "The commonName is not also in subjectAltName: CN=sha1.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "1ee4a603bd67a91b",
+      "fingerprint": "c3fcd04f195ba1ec",
       "rule": "TLS020",
       "uri": "tests/fixtures/soon.pem",
       "level": "error",
@@ -863,7 +863,7 @@
       "message": "The commonName is not also in subjectAltName: CN=soon.example.com is not among good.example.com, www.good.example.com"
     },
     {
-      "fingerprint": "c2aabdb7e3bad164",
+      "fingerprint": "159835c847a196ae",
       "rule": "TLS022",
       "uri": "tests/fixtures/wildcard.pem",
       "level": "warning",
