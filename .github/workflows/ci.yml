@@ -194,4 +194,4 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install "git+https://github.com/xuange-hu/seclint@v1"
       - name: Every engine, on this repo
-        run: seclint scan . --baseline .seclint-baseline.json --fail-on error
+        run: seclint scan . --baseline .seclint-baseline.json --fail-on error --exclude tests/fixtures  # broken.pem/truncated.pem are intentional test inputs, not scan targets
