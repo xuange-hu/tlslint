@@ -119,6 +119,27 @@ def test_self_signed_is_detected():
     assert load_one("good.pem").is_self_signed() is False
 
 
+def test_a_well_formed_sct_list_counts_its_entries():
+    # SignedCertificateTimestampList: an OCTET STRING whose content is a
+    # 2-byte total length followed by 2-byte-prefixed SCTs. A list whose
+    # declared total matches the body exactly is the normal case.
+    from tlslint.x509 import _sct_count
+
+    sct = b"\x00" * 10
+    slices = b"".join(len(sct).to_bytes(2, "big") + sct for _ in range(2))
+    body = len(slices).to_bytes(2, "big") + slices
+    raw = bytes([0x04, len(body)]) + body
+    assert _sct_count(raw) == 2
+
+
+def test_a_truncated_sct_list_is_not_counted():
+    from tlslint.x509 import _sct_count
+
+    body = b"\x00\xff" + b"\x00\x02ab"
+    raw = bytes([0x04, len(body)]) + body
+    assert _sct_count(raw) == 0
+
+
 def test_a_bundle_yields_every_certificate():
     certs = load_all("bundle.pem")
     assert len(certs) == 2

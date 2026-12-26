@@ -519,8 +519,8 @@ def _sct_count(raw: bytes) -> int:
     if len(body) < 2:
         return 0
     total = int.from_bytes(body[:2], "big")
-    if total < len(body) - 2:
-        return _count_slices(body[2:])
+    if total <= len(body) - 2:
+        return _count_slices(body[2 : 2 + total])
     return 0
 
 
