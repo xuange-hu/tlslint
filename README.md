@@ -2,14 +2,16 @@
 [![ci](https://github.com/xuange-hu/tlslint/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/tlslint/actions/workflows/ci.yml)
 
 
-**Audit a TLS server or a certificate and get the bytes that prove each
-finding — 43 rules, a DER reader written from scratch, a local lab server,
-SARIF for CI. Zero dependencies.**
+**30-second pitch (copy-paste)**
+Audit a TLS server or a certificate and get the bytes that prove each finding — 43 rules, a DER reader written from scratch, a local lab server, SARIF for CI. Zero dependencies.
 
 [![tests](https://img.shields.io/badge/tests-299%20passing-2ea44f)](https://github.com/xuange-hu/tlslint/actions)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776ab)](https://pypi.org/project/tlslint/)
 [![dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+
+**30-second pitch (copy-paste)**
+Audit a TLS server or a certificate and get the bytes that prove each finding — 43 rules, a DER reader written from scratch, a local lab server, SARIF for CI. Zero dependencies.
 
 ```console
 $ tlslint scan example.com
